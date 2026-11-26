@@ -1,0 +1,7 @@
+*.log
+__pycahe__/
+*.pyc
+.idea/
+.vscode/
+.venv/
+parsed_security_logs.csv

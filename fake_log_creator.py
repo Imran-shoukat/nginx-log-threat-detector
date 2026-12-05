@@ -2,9 +2,7 @@ import re
 import random
 from datetime import datetime, timedelta
 
-# ==========================================
-# 1. GENERATE MOCK LOG DATA (Built-in)
-# ==========================================
+#generate mock logs if for sample output so program doesn't crash if user hasn't provided a file
 def generate_mock_logs(filename="server_access.log", num_lines=200):
     ips = ["192.168.1.50", "10.0.0.12", "172.16.254.1", "45.33.22.11", "185.220.101.5"]
     methods = ["GET", "POST", "PUT", "DELETE"]

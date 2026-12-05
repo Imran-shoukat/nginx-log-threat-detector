@@ -3,9 +3,8 @@ import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
 from fake_log_creator import generate_mock_logs
-# ==========================================
-# 2. PARSE LOGS USING REGEX & PANDAS
-# ==========================================
+
+#parse logs and flag some bad requests
 def analyze_logs(filename="server_access.log"):
     # Unified regex matching: IP, Timestamp, Method, Path, Status Code, Response Size
     log_regex = r'(?P<ip>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}) - - \[(?P<timestamp>.*?)\] "(?P<method>\w+) (?P<path>.*?) HTTP\/1\.[01]" (?P<status>\d{3}) (?P<size>\d+)'
@@ -41,10 +40,7 @@ def analyze_logs(filename="server_access.log"):
     return df
 generate_mock_logs()
 
-
-# ==========================================
-# 3. RUN INTERACTIVE ANALYSIS
-# ==========================================
+#run interactive analysis on the logs 
 if __name__ == "__main__":
     log_file = "security_access.log"
     

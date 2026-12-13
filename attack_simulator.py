@@ -11,7 +11,7 @@ SERVERS = {
     "gateway-node": {"pid": 6329, "users": ["netadmin", "ubuntu"], "active_sessions": []},
 }
 
-# Step 1: Initialize 4 mock attacks and flag every attack False
+#4 different types of attacks
 ATTACK_FLAGS = {
     "brute_force": False,
     "user_enum": False,

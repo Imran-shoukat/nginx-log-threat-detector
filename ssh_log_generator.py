@@ -13,12 +13,13 @@ hosts = tuple(Server)
 
 
 SERVERS = {
-    "ubuntu-web-01": {"pid": 15891,"active_sessions": defaultdict(list)},
-    "prod-db-server": {"pid": 2418, "active_sessions": defaultdict(list)},
-    "bastion-host": {"pid": 28410, "active_sessions":defaultdict(list)},
-    "app-worker-03": {"pid": 19645,"active_sessions":defaultdict(list)},
-    "gateway-node": {"pid": 6329, "active_sessions": defaultdict(list)},
+    "ubuntu-web-01": {"pid": 15891, "users": ["ubuntu", "deploy", "www-data"], "active_sessions": defaultdict(list)},
+    "prod-db-server": {"pid": 2418, "users": ["postgres", "admin", "backup"], "active_sessions": defaultdict(list)},
+    "bastion-host": {"pid": 28410, "users": ["admin", "deploy", "ops"], "active_sessions": defaultdict(list)},
+    "app-worker-03": {"pid": 19645, "users": ["worker", "deploy", "ubuntu"], "active_sessions": defaultdict(list)},
+    "gateway-node": {"pid": 6329, "users": ["netadmin", "ubuntu"], "active_sessions": defaultdict(list)},
 }
+
 loggedin_ids= {}
 
 
@@ -81,6 +82,8 @@ def generate_logs(filename="auth.log",number_of_lines: int = 20):
            # elif i%6 == 0:
            # run_attack()
         print("[+] Log file generation complete.\n")
+
+
 def main():
     generate_logs()
 

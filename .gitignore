@@ -4,4 +4,6 @@ __pycahe__/
 .idea/
 .vscode/
 .venv/
+.gemini/
+gha-creds-*.json
 parsed_security_logs.csv

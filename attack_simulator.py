@@ -1,16 +1,16 @@
 import random
 from datetime import datetime, timedelta
+from collections import defaultdict
 """This file simulates 4 different type of attacks on ssh login attempts and returns their logs 
 whether the attacks were  successful or failed."""
 # 1. Server State (PID counters, valid local users, and active compromised sessions)
 SERVERS = {
-    "ubuntu-web-01": {"pid": 15891, "users": ["ubuntu", "deploy", "www-data"], "active_sessions": []},
-    "prod-db-server": {"pid": 2418, "users": ["postgres", "admin", "backup"], "active_sessions": []},
-    "bastion-host": {"pid": 28410, "users": ["admin", "deploy", "ops"], "active_sessions": []},
-    "app-worker-03": {"pid": 19645, "users": ["worker", "deploy", "ubuntu"], "active_sessions": []},
-    "gateway-node": {"pid": 6329, "users": ["netadmin", "ubuntu"], "active_sessions": []},
+    "ubuntu-web-01": {"pid": 15891, "users": ["ubuntu", "deploy", "www-data"], "active_sessions": defaultdict(list)},
+    "prod-db-server": {"pid": 2418, "users": ["postgres", "admin", "backup"], "active_sessions": defaultdict(list)},
+    "bastion-host": {"pid": 28410, "users": ["admin", "deploy", "ops"], "active_sessions": defaultdict(list)},
+    "app-worker-03": {"pid": 19645, "users": ["worker", "deploy", "ubuntu"], "active_sessions": defaultdict(list)},
+    "gateway-node": {"pid": 6329, "users": ["netadmin", "ubuntu"], "active_sessions": defaultdict(list)},
 }
-
 #4 different types of attack
 ATTACK_FLAGS = {
     "brute_force": False,
@@ -27,7 +27,7 @@ FAILURE_TO_SUCCESS = {
         "Accepted publickey for {user} from {ip} port {port} ssh2: ED25519 SHA256:x89fK2mP9qL",
 }
 
-
+#TODO : pass server as parameter
 def get_next_pid(host: str) -> int:
     SERVERS[host]["pid"] += random.randint(2, 9)
     if SERVERS[host]["pid"] > 32768:
@@ -38,7 +38,7 @@ def get_next_pid(host: str) -> int:
 def format_log(ts: datetime, host: str, pid: int, msg: str) -> str:
     return f"{ts.strftime('%b %d %H:%M:%S')} {host} sshd[{pid}]: {msg}"
 
-
+#TODO : pass server as parameter
 # Step 2: Failed connection function taking port, user, ip, etc.
 def log_failed_connection(ts: datetime, host: str, pid: int, user: str, ip: str, port: int,
                           auth_type="password") -> str:
@@ -63,7 +63,7 @@ def initialize_attacks(allow_breach: bool = True) -> dict:
         flags[winning_attack] = True
     return flags
 
-
+#TODO : pass server as parameter
 # Step 4: Attack execution loop checking the flag instead of max-limit exit
 def run_attack(attack_type: str, target_host: str, flags: dict, start_ts: datetime) -> dict | None:
     is_successful = flags[attack_type]
@@ -144,11 +144,14 @@ def run_attack(attack_type: str, target_host: str, flags: dict, start_ts: dateti
 
     return None
 
-
+#TODO : pass server as parameter
 # Step 5: Update function to record the breached session state
 def update_server_state(session_data):
     host = session_data["host"]
-    SERVERS[host]["active_sessions"].append(host)
+    pid = session_data["pid"]
+    ip = session_data["ip"]
+    port = session_data["port"]
+    SERVERS[host]["active_sessions"][pid].extend([ip, port])
 
 if __name__ == "__main__":
      active_flags = initialize_attacks(allow_breach=True)

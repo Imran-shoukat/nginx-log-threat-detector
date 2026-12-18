@@ -2,7 +2,6 @@
 __pycahe__/
 *.pyc
 .idea/
-.vscode/
 .venv/
 .gemini/
 gha-creds-*.json

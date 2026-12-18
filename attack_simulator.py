@@ -11,7 +11,7 @@ SERVERS = {
     "gateway-node": {"pid": 6329, "users": ["netadmin", "ubuntu"], "active_sessions": []},
 }
 
-#4 different types of attacks
+#4 different types of attack
 ATTACK_FLAGS = {
     "brute_force": False,
     "user_enum": False,
@@ -148,8 +148,8 @@ def run_attack(attack_type: str, target_host: str, flags: dict, start_ts: dateti
 # Step 5: Update function to record the breached session state
 def update_server_state(session_data):
     host = session_data["host"]
-
     SERVERS[host]["active_sessions"].append(host)
+
 if __name__ == "__main__":
      active_flags = initialize_attacks(allow_breach=True)
      current_time = datetime.now()

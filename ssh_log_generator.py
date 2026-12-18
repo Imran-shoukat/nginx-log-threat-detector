@@ -1,8 +1,8 @@
 from collections import defaultdict
 import random
 from enum import StrEnum
-
-
+from datetime import datetime,timedelta
+from attack_simulator import run_attack
 class Server(StrEnum):
     WEB = "ubuntu-web-01"
     DB = "prod-db-server"
@@ -63,17 +63,24 @@ def get_next_pid(host: str) -> int:
     return SERVERS[host]["pid"]
 
 
-def generate_logs(filename="auth.log",number_of_lines: int = 200):
+def generate_logs(filename="auth.log",number_of_lines: int = 20):
+    start_time = datetime.now() - timedelta(days=1)
+
+    print(f"[*] Generating {number_of_lines} realistic log lines inside '{filename}'...")
     with open(filename, "w") as f:
         for i in range(1,number_of_lines):
+           timestamp = (start_time + timedelta(seconds=i * 30)).strftime("%b %e %H:%M:%S")
            host = random.choice(hosts)
            port = random.choice(range(1024, 65535))
            auth_type = random.choice(["password", "publickey"])
-           f.write(successful_login_format(host,"10.0.0.5",port,auth_type))
+           f.write(timestamp+" "+successful_login_format(host,"10.0.0.5",port,auth_type))
            sshds = list(loggedin_ids.keys()) #UPDATE NEW SSH VALUE EACH TIME LOGIN IS CALLED
            sshd = random.choice(sshds)
-           if i%4 == 0: #add logout after each 4 lines
-               f.write(logout_format(sshd))
+           if i%4 == 0: #logout after each 4 logins
+               f.write(timestamp+" "+logout_format(sshd))
+           # elif i%6 == 0:
+           # run_attack()
+        print("[+] Log file generation complete.\n")
 def main():
     generate_logs()
 
